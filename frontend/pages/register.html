@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmegaStream - Inscription</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #fff;
+            line-height: 1.6;
+            padding-top: 70px; /* Pour compenser la navbar fixe */
+            min-height: 100vh;
+        }
+        
+        /* Barre de navigation */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2ee700;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+        }
+        
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #2ee700;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            outline: none;
+            width: 150px;
+        }
+        
+        .search-input::placeholder {
+            color: #ccc;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn-signin {
+            background: #2ee700;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-left: 10px;
+            text-decoration: none;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 2px 0;
+            transition: all 0.3s;
+        }
+        
+        /* Conteneur d'authentification */
+        .auth-container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 40px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .auth-header p {
+            color: #aaa;
+        }
+        
+        .auth-form {
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #333;
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #2ee700;
+        }
+        
+        .password-requirements {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .password-requirements p {
+            margin-bottom: 10px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .password-requirements ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+        
+        .password-requirements li {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .password-requirements li:before {
+            content: "•";
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .password-requirements li.valid {
+            color: #2ecc71;
+        }
+        
+        .password-requirements li.invalid {
+            color: #e74c3c;
+        }
+        
+        .form-options {
+            margin-bottom: 25px;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        .checkbox-container input {
+            margin-right: 8px;
+        }
+        
+        .checkbox-container a {
+            color: #f02f2f;
+            text-decoration: none;
+        }
+        
+        .checkbox-container a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: #2ee700;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2ee700;
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .auth-footer p {
+            color: #aaa;
+        }
+        
+        .auth-footer a {
+            color: #2ee700;
+            text-decoration: none;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .message {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .message.success {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+        }
+        
+        .message.error {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: rgba(0, 0, 0, 0.9);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+        
+            .nav-menu.active {
+                left: 0;
+            }
+        
+            .nav-item {
+                margin: 15px 0;
+            }
+        
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+        
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+        
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .search-box {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .auth-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .auth-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">OmegaStream</a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="browse.html" class="nav-link"><i class="fas fa-compass"></i> Catalogue</a>
+                </li>
+                <li class="nav-item">
+                    <a href="mylist.html" class="nav-link"><i class="fas fa-bookmark"></i> Ma Liste</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profils</a>
+                </li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Rechercher...">
+                </div>
+                
+                <div class="user-actions">
+                    <a href="login.html" class="btn-signin">Connexion</a>
+                </div>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Créer un compte</h1>
+            <p>Rejoignez OmegaStream dès aujourd'hui</p>
+        </div>
+
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+                <div class="password-requirements">
+                    <p>Le mot de passe doit contenir :</p>
+                    <ul>
+                        <li id="length" class="invalid">Au moins 6 caractères</li>
+                        <li id="uppercase" class="invalid">Une lettre majuscule</li>
+                        <li id="number" class="invalid">Un chiffre</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirmer le mot de passe</label>
+                <input type="password" id="confirm-password" name="confirmPassword" required>
+            </div>
+
+            <div class="form-options">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="terms" required>
+                    <span class="checkmark"></span>
+                    J'accepte les <a href="terms.html">conditions d'utilisation</a> et la <a href="privacy.html">politique de confidentialité</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Créer un compte</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Déjà inscrit ? <a href="login.html">Se connecter</a></p>
+        </div>
+
+        <div id="auth-message" class="message hidden"></div>
+    </div>
+
+    <footer>
+        <p>© 2025 OmegaStream. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Script pour le menu hamburger en mode mobile
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+        
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+        
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+
+        // Validation du mot de passe en temps réel
+        const passwordInput = document.getElementById('password');
+        const lengthRequirement = document.getElementById('length');
+        const uppercaseRequirement = document.getElementById('uppercase');
+        const numberRequirement = document.getElementById('number');
+
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            
+            // Vérifier la longueur
+            if (password.length >= 6) {
+                lengthRequirement.classList.remove('invalid');
+                lengthRequirement.classList.add('valid');
+            } else {
+                lengthRequirement.classList.remove('valid');
+                lengthRequirement.classList.add('invalid');
+            }
+            
+            // Vérifier les majuscules
+            if (/[A-Z]/.test(password)) {
+                uppercaseRequirement.classList.remove('invalid');
+                uppercaseRequirement.classList.add('valid');
+            } else {
+                uppercaseRequirement.classList.remove('valid');
+                uppercaseRequirement.classList.add('invalid');
+            }
+            
+            // Vérifier les chiffres
+            if (/[0-9]/.test(password)) {
+                numberRequirement.classList.remove('invalid');
+                numberRequirement.classList.add('valid');
+            } else {
+                numberRequirement.classList.remove('valid');
+                numberRequirement.classList.add('invalid');
+            }
+        });
+
+        // Validation du formulaire d'inscription
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const messageDiv = document.getElementById('auth-message');
+            
+            // Validation basique
+            if (!username || !email || !password || !confirmPassword) {
+                messageDiv.textContent = 'Veuillez remplir tous les champs.';
+                messageDiv.className = 'message error';
+                messageDiv.classList.remove('hidden');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                messageDiv.textContent = 'Les mots de passe ne correspondent pas.';
+                messageDiv.className = 'message error';
+                messageDiv.classList.remove('hidden');
+                return;
+            }
+            
+            if (!document.getElementById('terms').checked) {
+                messageDiv.textContent = 'Veuillez accepter les conditions d\'utilisation.';
+                messageDiv.className = 'message error';
+                messageDiv.classList.remove('hidden');
+                return;
+            }
+            
+            // Vérification des exigences du mot de passe
+            if (password.length < 6 || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) {
+                messageDiv.textContent = 'Le mot de passe ne respecte pas toutes les exigences.';
+                messageDiv.className = 'message error';
+                messageDiv.classList.remove('hidden');
+                return;
+            }
+            
+            try {
+                // Simulation d'inscription réussie
+                messageDiv.textContent = 'Inscription réussie! Redirection...';
+                messageDiv.className = 'message success';
+                messageDiv.classList.remove('hidden');
+                
+                // Redirection après un délai
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } catch (error) {
+                messageDiv.textContent = error.message || 'Erreur lors de l\'inscription';
+                messageDiv.className = 'message error';
+                messageDiv.classList.remove('hidden');
+            }
+        });
+    </script>
+     <script src="../js/auth.js"></script>
+</body>
+</html>
+

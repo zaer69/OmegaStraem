@@ -1,0 +1,251 @@
+/* ===== RESPONSIVE STYLES ===== */
+
+/* Tablettes et petits écrans */
+@media (max-width: 968px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    nav ul {
+        display: none;
+    }
+    
+    .content-card {
+        min-width: 200px;
+        height: 120px;
+    }
+    
+    .footer-content {
+        gap: 30px;
+    }
+    
+    .footer-section {
+        min-width: calc(50% - 15px);
+    }
+}
+
+/* Smartphones en mode paysage */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .search-container {
+        display: none;
+    }
+    
+    .content-card {
+        min-width: 150px;
+        height: 100px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .footer-section {
+        min-width: 100%;
+    }
+    
+    .categories {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        padding-bottom: 10px;
+    }
+    
+    .category-btn {
+        white-space: nowrap;
+    }
+}
+
+/* Smartphones en mode portrait */
+@media (max-width: 480px) {
+    .hero {
+        height: 70vh;
+        text-align: center;
+    }
+    
+    .hero-content {
+        margin: 0 auto;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-meta {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .section-title {
+        margin: 30px 0 15px 5%;
+        font-size: 1.5rem;
+    }
+    
+    .content-row {
+        padding: 10px 5%;
+        gap: 15px;
+    }
+    
+    .content-card {
+        min-width: 120px;
+        height: 80px;
+    }
+    
+    .card-overlay {
+        padding: 8px;
+    }
+    
+    .card-title {
+        font-size: 12px;
+    }
+    
+    .card-info {
+        font-size: 10px;
+    }
+    
+    footer {
+        padding: 40px 5% 20px;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 320px) {
+    .logo {
+        font-size: 20px;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+    }
+    
+    .hero-description {
+        font-size: 0.9rem;
+    }
+    
+    .content-card {
+        min-width: 100px;
+        height: 70px;
+    }
+}
+
+/* Hauteur d'écran limitée */
+@media (max-height: 600px) {
+    .hero {
+        height: auto;
+        padding: 100px 5% 50px;
+    }
+}
+
+/* Mode paysage sur mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 80px 5% 30px;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    
+    .hero-description {
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Écrans très larges */
+@media (min-width: 1600px) {
+    .content-row {
+        padding: 20px 10%;
+    }
+    
+    .section-title {
+        margin-left: 10%;
+    }
+    
+    .hero-content {
+        max-width: 800px;
+    }
+    
+    .hero-title {
+        font-size: 4rem;
+    }
+}
+
+/* Préférences de contraste élevé */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-green: #00ff00;
+        --primary-green-dark: #00aa00;
+        --text-color: #ffffff;
+        --text-secondary: #eeeeee;
+    }
+    
+    .content-card {
+        border: 1px solid var(--primary-green);
+    }
+}
+
+/* Préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .content-card:hover {
+        transform: none;
+    }
+}
+
+/* Mode sombre par défaut (pour compatibilité) */
+@media (prefers-color-scheme: dark) {
+    /* Les styles sont déjà optimisés pour le mode sombre */
+}
+
+/* Mode clair (si jamais implémenté) */
+@media (prefers-color-scheme: light) {
+    body {
+        background-color: #f5f5f5;
+        color: #333333;
+    }
+    
+    .search-box {
+        background: rgba(255, 255, 255, 0.5);
+        color: #333333;
+    }
+    
+    .content-card {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    footer {
+        background-color: #e0e0e0;
+    }
+    
+    .footer-section h3 {
+        color: #333333;
+    }
+    
+    .footer-section a {
+        color: #666666;
+    }
+}

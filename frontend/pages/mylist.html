@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmegaStream - Ma liste</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #fff;
+            line-height: 1.6;
+            padding-top: 70px; /* Pour compenser la navbar fixe */
+            min-height: 100vh;
+        }
+        
+        /* Barre de navigation */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2ee700;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+        }
+        
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #2ee700;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            outline: none;
+            width: 150px;
+        }
+        
+        .search-input::placeholder {
+            color: #ccc;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn-signin {
+            background: #2ee700;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-left: 10px;
+            text-decoration: none;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 2px 0;
+            transition: all 0.3s;
+        }
+        
+        /* Conteneur principal */
+        .mylist-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .mylist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .mylist-header h1 {
+            font-size: 2.2rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mylist-header h1 i {
+            color: #2ee700;
+            margin-right: 15px;
+        }
+        
+        .list-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .list-stats span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .list-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #2ee700;
+        }
+        
+        .list-content {
+            min-height: 400px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #444;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+        
+        .empty-state p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #2ee700;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #f40612;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .content-card {
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .content-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .card-img {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 15px;
+        }
+        
+        .card-title {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .card-info {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .card-btn {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .card-btn:hover {
+            color: #2ee700;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: rgba(0, 0, 0, 0.9);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+        
+            .nav-menu.active {
+                left: 0;
+            }
+        
+            .nav-item {
+                margin: 15px 0;
+            }
+        
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+        
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+        
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .search-box {
+                display: none;
+            }
+            
+            .mylist-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .list-stats {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .card-img {
+                height: 220px;
+            }
+            
+            .list-filters {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mylist-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .list-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .list-stats span {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">OmegaStream</a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="browse.html" class="nav-link"><i class="fas fa-compass"></i> Catalogue</a>
+                </li>
+                <li class="nav-item">
+                    <a href="mylist.html" class="nav-link active"><i class="fas fa-bookmark"></i> Ma Liste</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profils</a>
+                </li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Rechercher...">
+                </div>
+                
+                <div class="user-actions">
+                    <a href="login.html" class="btn-signin">Connexion</a>
+                </div>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mylist-container">
+        <div class="mylist-header">
+            <h1><i class="fas fa-bookmark"></i> Ma liste</h1>
+            <div class="list-stats">
+                <span id="total-items">0 contenus</span>
+                <span id="total-time">0h de visionnage</span>
+            </div>
+        </div>
+
+        <div class="list-filters">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="film">Films</button>
+            <button class="filter-btn" data-filter="serie">Séries</button>
+            <button class="filter-btn" data-filter="documentaire">Documentaires</button>
+            <button class="filter-btn" data-filter="favorite">Favoris</button>
+        </div>
+
+        <div class="list-content">
+            <div id="empty-list-message" class="empty-state">
+                <i class="fas fa-bookmark"></i>
+                <h2>Votre liste est vide</h2>
+                <p>Ajoutez des films et séries à votre liste pour les regarder plus tard.</p>
+                <button class="btn btn-primary" onclick="location.href='browse.html'">Parcourir le catalogue</button>
+            </div>
+
+            <div class="content-grid" id="user-list-content">
+                <!-- Contenu de la liste chargé dynamiquement -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 OmegaStream. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Script pour le menu hamburger en mode mobile
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+        
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+        
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+        
+        // Script pour les filtres
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                // Retirer la classe active de tous les boutons
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+                
+                // Ajouter la classe active au bouton cliqué
+                button.classList.add("active");
+                
+                // Ici, vous pourriez filtrer le contenu en fonction de l'attribut data-filter
+                const filter = button.getAttribute("data-filter");
+                console.log("Filtre sélectionné:", filter);
+                
+                // Simulation de contenu filtré
+                if (filter === "all") {
+                    document.getElementById("empty-list-message").classList.remove("hidden");
+                    document.getElementById("user-list-content").innerHTML = "";
+                } else {
+                    document.getElementById("empty-list-message").classList.add("hidden");
+                    // Ajouter du contenu de démonstration
+                    document.getElementById("user-list-content").innerHTML = `
+                        <div class="content-card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1489599102910-59206b8ca314?ixlib=rb-4.0.3')"></div>
+                            <div class="card-content">
+                                <h3 class="card-title">Interstellar</h3>
+                                <p class="card-info">Film • 2014 • Science-Fiction</p>
+                                <div class="card-actions">
+                                    <button class="card-btn"><i class="fas fa-play"></i></button>
+                                    <button class="card-btn"><i class="fas fa-trash"></i></button>
+                                    <button class="card-btn"><i class="far fa-bookmark"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1609743522653-52354461eb27?ixlib=rb-4.0.3')"></div>
+                            <div class="card-content">
+                                <h3 class="card-title">Stranger Things</h3>
+                                <p class="card-info">Série • 2016 • Horreur</p>
+                                <div class="card-actions">
+                                    <button class="card-btn"><i class="fas fa-play"></i></button>
+                                    <button class="card-btn"><i class="fas fa-trash"></i></button>
+                                    <button class="card-btn"><i class="fas fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Mettre à jour les statistiques
+                    document.getElementById("total-items").textContent = "2 contenus";
+                    document.getElementById("total-time").textContent = "12h de visionnage";
+                }
+            });
+        });
+        
+        // Initialiser la page avec l'état vide
+        document.getElementById("empty-list-message").classList.remove("hidden");
+        document.getElementById("user-list-content").innerHTML = "";
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
